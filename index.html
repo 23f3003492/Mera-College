@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CourseFlow — Apna College</title>
+  <meta name="description" content="Premium offline course player for Apna College batches." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ── Top Bar ── -->
+  <header id="topBar">
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="14" fill="#16a34a"/><polygon points="11,9 21,14 11,19" fill="white"/></svg>
+      <span>CourseFlow</span>
+    </div>
+    <button id="themeBtn" title="Toggle theme" aria-label="Toggle theme">
+      <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg id="sunIcon"  xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </header>
+
+  <!-- ── Loading / Error overlay ── -->
+  <div id="overlay">
+    <div class="overlay-card">
+      <div id="overlayIcon" class="spinner"></div>
+      <h2 id="overlayTitle">Loading Courses</h2>
+      <p  id="overlayMsg">Fetching your content…</p>
+    </div>
+  </div>
+
+  <!-- ── Main Layout (hidden until loaded) ── -->
+  <div id="shell" style="display:none">
+
+    <!-- Left: Course list -->
+    <aside id="coursesSidebar">
+      <div class="sidebar-header">
+        <h2>Courses <span id="courseCount" class="chip">0</span></h2>
+        <input id="courseSearch" type="search" placeholder="Search courses…" />
+      </div>
+      <ul id="courseList"></ul>
+    </aside>
+
+    <!-- Center: Player -->
+    <main id="playerArea">
+      <div id="playerWrap">
+        <video id="player" controls playsinline></video>
+        <div id="playerPlaceholder">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="currentColor" opacity=".06"/><polygon points="26,20 48,32 26,44" fill="currentColor" opacity=".3"/></svg>
+          <p>Select a lecture to start watching</p>
+        </div>
+      </div>
+      <div id="nowPlaying" style="display:none">
+        <div id="nowCourse"></div>
+        <h1 id="nowTitle"></h1>
+      </div>
+    </main>
+
+    <!-- Right: Lecture list -->
+    <aside id="lecturesSidebar">
+      <div class="sidebar-header">
+        <h2>Lectures <span id="lectureCount" class="chip">0</span></h2>
+        <input id="lectureSearch" type="search" placeholder="Search lectures…" />
+      </div>
+      <ul id="lectureList">
+        <li class="empty-hint">← Select a course</li>
+      </ul>
+    </aside>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
